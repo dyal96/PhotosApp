@@ -1,178 +1,85 @@
-<!DOCTYPE html>
+<!DOCTYPE strict html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atlas Photos | Portable Photo Desk</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portable Photo Viewer</title>
+    <!-- Modern Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">A</div>
-        <div>
-          <p class="eyebrow">Portable library</p>
-          <h1>Atlas Photos</h1>
-        </div>
-      </div>
-
-      <div class="import-panel">
-        <p class="panel-title">Bring your drive with you</p>
-        <p class="panel-copy">Open a folder from your hard drive, browse offline, and keep lightweight organization data in this app.</p>
-        <label class="picker-button">
-          <input type="file" id="folder-input" webkitdirectory directory multiple accept="image/*,video/*">
-          Open Photo Folder
-        </label>
-        <button class="ghost-button" id="seed-demo" type="button">Load Demo Library</button>
-      </div>
-
-      <nav class="nav">
-        <button class="nav-link active" type="button" data-filter="all">All Memories</button>
-        <button class="nav-link" type="button" data-filter="favorites">Favorites</button>
-        <button class="nav-link" type="button" data-filter="untagged">Needs Tags</button>
-        <button class="nav-link" type="button" data-filter="recent">Recent</button>
-      </nav>
-
-      <div class="storage-card">
-        <p class="storage-label">Portable workflow</p>
-        <ul>
-          <li>Reads directly from local folders</li>
-          <li>No server or install required</li>
-          <li>Organization state is saved in your browser</li>
-        </ul>
-        <button class="ghost-button" id="export-state" type="button">Export Organizer Data</button>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">Desk view</p>
-          <h2 id="view-title">All Memories</h2>
-        </div>
-
-        <div class="toolbar">
-          <label class="search">
-            <span>Search</span>
-            <input id="search-input" type="search" placeholder="Filenames, folders, tags">
-          </label>
-          <button class="ghost-button" id="clear-library" type="button">Clear Session</button>
-        </div>
-      </header>
-
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Google Photos energy, portable by design</p>
-          <h3>Browse your hard drive like a clean timeline instead of a maze of folders.</h3>
-          <p>Use folder import for local images and videos, then favorite, tag, and filter them without needing Docker, a database, or a background sync service.</p>
-        </div>
-
-        <div class="stats" id="stats">
-          <article class="stat-card">
-            <span class="stat-label">Items</span>
-            <strong id="stat-items">0</strong>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Folders</span>
-            <strong id="stat-folders">0</strong>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Favorites</span>
-            <strong id="stat-favorites">0</strong>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Tagged</span>
-            <strong id="stat-tagged">0</strong>
-          </article>
-        </div>
-      </section>
-
-      <section class="collection-panel">
-        <div class="collection-header">
-          <div>
-            <p class="eyebrow">Timeline</p>
-            <h3>Your library</h3>
-          </div>
-
-          <div class="filter-row">
-            <button class="chip active" type="button" data-type="all">Everything</button>
-            <button class="chip" type="button" data-type="image">Photos</button>
-            <button class="chip" type="button" data-type="video">Videos</button>
-          </div>
-        </div>
-
-        <div class="empty-state" id="empty-state">
-          <h4>Your portable library is empty</h4>
-          <p>Pick a folder from the drive you want to carry around with this app. Atlas will group files by date, keep folder context, and let you organize them locally.</p>
-        </div>
-
-        <div class="timeline" id="timeline"></div>
-      </section>
-    </main>
-
-    <aside class="inspector">
-      <div class="inspector-empty" id="inspector-empty">
-        <p class="eyebrow">Inspector</p>
-        <h3>Select an item</h3>
-        <p>Preview the file, mark favorites, and add tags that help you find it again later.</p>
-      </div>
-
-      <div class="inspector-panel hidden" id="inspector-panel">
-        <div class="preview-frame" id="preview-frame"></div>
-        <div class="inspector-body">
-          <div class="detail-block">
-            <p class="eyebrow">Selected</p>
-            <h3 id="detail-title"></h3>
-            <p id="detail-meta"></p>
-          </div>
-
-          <div class="action-row">
-            <button class="primary-button" id="favorite-toggle" type="button">Add to Favorites</button>
-            <button class="ghost-button" id="open-file" type="button">Open Original</button>
-          </div>
-
-          <div class="detail-block">
-            <label class="field-label" for="tag-input">Tags</label>
-            <div class="tag-editor">
-              <input id="tag-input" type="text" placeholder="family, trip, work">
-              <button class="ghost-button" id="save-tags" type="button">Save</button>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class='bx bx-image-alt'></i>
+                <span>Photos App</span>
             </div>
-            <div class="tag-list" id="tag-list"></div>
-          </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-timeline"><i class='bx bx-photo-album'></i> Timeline</a>
+                <!-- Future features -->
+                <a href="#" class="nav-item"><i class='bx bx-star'></i> Favorites</a>
+                <a href="#" class="nav-item"><i class='bx bx-cog'></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <input type="file" id="folder-input" webkitdirectory directory multiple style="display: none;">
+                <button id="btn-select-folder" class="primary-btn">
+                    <i class='bx bx-folder-open'></i> Open Folder
+                </button>
+            </div>
+        </aside>
 
-          <div class="detail-block">
-            <p class="field-label">Path</p>
-            <p class="path-pill" id="detail-path"></p>
-          </div>
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search your photos..." id="search-input" disabled>
+                </div>
+                <!-- Status area -->
+                <div class="status-area" id="status-area">
+                    Ready to load photos
+                </div>
+            </header>
+
+            <div class="gallery-container" id="gallery-container">
+                <!-- Empty state initially -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon"><i class='bx bx-images'></i></div>
+                    <h2>No photos loaded</h2>
+                    <p>Click "Open Folder" to securely browse your local photos.</p>
+                </div>
+                
+                <!-- The timeline will be injected here -->
+                <div id="timeline-view" class="timeline-view"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Lightbox (Full Screen Viewer) -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-header">
+            <div class="lightbox-title" id="lightbox-title">Photo Name</div>
+            <div class="lightbox-actions">
+                <button class="icon-btn" id="btn-lightbox-info"><i class='bx bx-info-circle'></i></button>
+                <button class="icon-btn" id="btn-lightbox-close"><i class='bx bx-x'></i></button>
+            </div>
         </div>
-      </div>
-    </aside>
-  </div>
-
-  <template id="group-template">
-    <section class="group">
-      <div class="group-head">
-        <div>
-          <p class="eyebrow group-count"></p>
-          <h4 class="group-title"></h4>
+        <div class="lightbox-content">
+            <button class="nav-btn prev-btn" id="btn-lightbox-prev"><i class='bx bx-chevron-left'></i></button>
+            <div id="lightbox-media-container">
+                <img src="" alt="Full Screen Media" id="lightbox-img">
+                <video src="" id="lightbox-video" controls style="display: none;"></video>
+            </div>
+            <button class="nav-btn next-btn" id="btn-lightbox-next"><i class='bx bx-chevron-right'></i></button>
         </div>
-      </div>
-      <div class="media-grid"></div>
-    </section>
-  </template>
+    </div>
 
-  <template id="card-template">
-    <article class="media-card" tabindex="0">
-      <div class="media-thumb"></div>
-      <div class="media-info">
-        <strong class="media-name"></strong>
-        <span class="media-subtitle"></span>
-      </div>
-      <div class="media-badges"></div>
-    </article>
-  </template>
-
-  <script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
